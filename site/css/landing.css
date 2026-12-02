@@ -14,7 +14,7 @@ html[lang|="de"] .t-en{ display:none }
 .lp{ padding:0 0 40px }
 .story{
   display:grid;
-  grid-template-columns:minmax(0,1fr) minmax(0,600px);
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
   column-gap:56px;
   align-items:start;
 }
