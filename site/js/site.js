@@ -130,3 +130,16 @@
     }, { once: true });
   });
 })();
+
+// Sticky header: only the nav row (with "Book the hour") stays on screen.
+// The header sticks at minus the height of the logo row above the nav.
+(function () {
+  var head = document.querySelector('.site-head');
+  var nav = head && head.querySelector('.site-nav');
+  if (!nav) return;
+  function set() { head.style.setProperty('--head-stick', (-nav.offsetTop) + 'px'); }
+  set();
+  window.addEventListener('resize', set);
+  window.addEventListener('load', set);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(set);
+})();

@@ -1,0 +1,152 @@
+/* ============================================================
+   LANDING v2 · 2 December 2026 · the house and the AI glass ceiling
+   Loaded on index.html only, after style.css. Live tokens only:
+   paper #F2F0EA, ink #1C1A16, ink-soft #5A5750, accent #146B5C,
+   accent-deep #0F5B4E, terracotta #C96F4A for the floor edges.
+   ============================================================ */
+
+/* ---------- bilingual text ---------- */
+.t-de{ display:none }
+html[lang|="de"] .t-de{ display:inline }
+html[lang|="de"] .t-en{ display:none }
+
+/* ---------- the story: hero + seven beats beside one sticky house ---------- */
+.lp{ padding:0 0 40px }
+.story{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,600px);
+  column-gap:56px;
+  align-items:start;
+}
+.lp-hero{ grid-column:1; grid-row:1; padding:56px 0 64px; min-height:calc(100vh - 200px); display:flex; flex-direction:column; justify-content:center }
+.stick{ grid-column:2; grid-row:1 / span 2; align-self:start; position:sticky; top:var(--nav-h, 70px);
+        height:calc(100vh - var(--nav-h, 70px)); margin:0; padding:20px 0 16px;
+        display:flex; flex-direction:column; align-items:center; justify-content:flex-start }
+.steps{ grid-column:1; grid-row:2; padding-bottom:14vh }
+
+/* hero text */
+.lp-hero .hero-eyebrow{ align-self:flex-start; margin:0 0 26px }
+.lp-hero .hero-title{ font-size:clamp(34px,4vw,54px); line-height:1.1; max-width:15em; text-wrap:balance; margin:0 0 26px }
+.lp-sub{ font-family:var(--sans); font-size:20px; line-height:1.6; color:var(--ink); max-width:34em; margin:0 0 22px }
+.lp-tribe{ font-family:var(--head); font-style:italic; font-size:21px; line-height:1.4; color:var(--accent-deep); margin:0 0 4px }
+.lp-cta-row{ display:flex; flex-wrap:wrap; align-items:center; gap:14px 28px; margin:20px 0 0 }
+.lp-cta-row .btn-bar{ width:auto; display:inline-block; padding:16px 30px; margin:0 }
+.lp-link{ font-family:var(--mono); font-size:13px; letter-spacing:.12em; text-transform:uppercase;
+          color:var(--accent-deep); text-decoration:none; border-bottom:1px solid var(--accent-line); padding-bottom:3px }
+.lp-link:hover{ border-bottom-color:var(--accent-deep) }
+
+/* the beats */
+.step{ min-height:82vh; display:flex; flex-direction:column; justify-content:center; padding:40px 0 }
+.step .lab{ margin:0 0 22px }
+.step .lab .ztext{ font-family:var(--mono); font-size:12.5px; letter-spacing:.16em; text-transform:uppercase; font-weight:600 }
+.step h2{ font-family:var(--head); font-weight:500; font-size:clamp(30px,3vw,42px); line-height:1.14; letter-spacing:0; margin:0 0 22px; max-width:16em; text-wrap:balance }
+.step p.txt{ font-family:var(--sans); font-size:19px; line-height:1.65; color:var(--ink-soft); margin:0 0 14px; max-width:32em }
+.step .lp-cta-row{ margin-top:22px }
+.step .lp-link.solo{ align-self:flex-start; margin-top:14px }
+
+/* the caption under the house: a blotting-paper swatch keys it to floors 3 and 4 */
+.where{ display:flex; align-items:center; gap:12px; margin-top:8px;
+        font-family:var(--mono); font-size:13px; letter-spacing:.14em; text-transform:uppercase; font-weight:600; color:var(--accent-deep);
+        transition:opacity .6s ease }
+.where .swatch{ width:34px; height:20px; flex:none; border:1px solid #C96F4A;
+                background:radial-gradient(ellipse at 55% 55%, rgba(201,111,74,.55) 0 30%, transparent 62%), rgba(20,107,92,.42) }
+.stick:not([data-cap]) .where{ opacity:0 }
+
+/* call to action at the foot */
+.lp-close{ text-align:center; padding:110px 0 120px; border-top:1px solid var(--line-soft) }
+.lp-close h2{ font-family:var(--head); font-weight:500; font-size:clamp(32px,3.6vw,48px); line-height:1.12; margin:0 0 18px }
+.lp-close p{ font-family:var(--sans); font-size:20px; line-height:1.6; color:var(--ink-soft); max-width:34em; margin:0 auto 30px }
+.lp-close .btn-bar{ display:inline-block; width:auto; padding:18px 40px }
+
+/* ---------- language switch (nav, landing only) ---------- */
+.langs{ display:inline-flex; gap:4px; margin-left:auto }
+.langs button{ font-family:var(--mono); font-size:12px; letter-spacing:.1em; background:none;
+               border:1px solid var(--line-mid); color:var(--ink-soft); padding:6px 10px; min-height:34px; cursor:pointer }
+.langs button[aria-pressed="true"]{ border-color:var(--accent-deep); color:var(--accent-deep); font-weight:600 }
+.site-nav .langs + .nav-cta{ margin-left:10px }
+.head-langs{ display:none }
+@media (max-width:820px){
+  .site-nav .langs{ display:none }
+  .head-langs{ display:flex; justify-content:flex-end; margin:10px 0 0 }
+}
+
+/* ---------- mobile: text first, house underneath, then the house stays on top ---------- */
+@media (max-width:959px){
+  .story{ display:block }
+  .lp-hero{ min-height:0; padding:36px 0 28px }
+  .stick{ position:sticky; top:var(--nav-h, 52px); z-index:20; height:auto; padding:8px 0 6px;
+          background:var(--paper); border-bottom:1px solid var(--line-soft) }
+  .stick .iso{ max-height:42vh; width:auto; max-width:100% }
+  .where{ font-size:11.5px; margin-top:2px }
+  .where .swatch{ width:28px; height:16px }
+  .step{ min-height:72vh; justify-content:flex-start; padding:40px 0 28px }
+  /* the drawing runs edge to edge and its labels grow, so they stay readable */
+  .stick{ margin:0 -20px; padding-left:4px; padding-right:4px }
+  .iso{ overflow:visible }
+  .stick .iso .ln1{ font-size:25px }
+  .stick .iso .ln2{ font-size:20px }
+  .stick .iso .tl, .stick .iso .gl{ font-size:19.5px; letter-spacing:0 }
+  .step h2{ font-size:clamp(26px,7vw,32px) }
+  .step p.txt, .lp-sub{ font-size:18px }
+  .lp-close{ padding:80px 0 90px }
+}
+
+/* ============================================================
+   THE HOUSE, version 4 (generated by challenger-house-v1/house/gen4.py)
+   ============================================================ */
+.iso{ display:block; width:100%; height:auto; max-height:calc(100vh - var(--nav-h, 70px) - 80px) }
+.iso *{ transition:opacity .7s ease, fill .5s ease }
+.iso .t{ fill:#F7F4EE; stroke:#1C1A16; stroke-width:1; stroke-linejoin:round }
+.iso .l, .iso .r{ stroke:#1C1A16; stroke-width:1; stroke-linejoin:round }
+.iso .found .t{ fill:#EDE9E1 }
+.iso .floor .l, .iso .found .l{ fill:#C96F4A }
+.iso .floor .r, .iso .found .r{ fill:#A4573A }
+.iso .gp{ stroke:none; pointer-events:none }
+.iso .frame{ fill:none; stroke:#9A968E; stroke-width:.8 }
+.iso .roof polyline, .iso .roof line{ fill:none; stroke:#146B5C; stroke-width:1.5; stroke-linejoin:round }
+
+/* blotting paper on floors 3 and 4 */
+.iso .wash{ opacity:.48 }
+.iso .wash polygon{ fill:#146B5C }
+.iso .wash .wi{ fill:#C96F4A; opacity:.62 }
+
+/* the core: grey lines only */
+.iso .ghost{ opacity:0 }
+.iso.core .ghost{ opacity:1 }
+.iso .ghost line, .iso .ghost polygon{ fill:none; stroke:#9A968E; stroke-width:.8 }
+
+/* the glass */
+.iso .glass{ opacity:0 }
+.iso.glass .glass{ opacity:1 }
+.iso .glass .t{ fill:#DCEBF0; fill-opacity:.42; stroke:#2E5A69; stroke-width:2 }
+.iso .glass .l, .iso .glass .r{ fill:#BCD5DE; stroke:#8AAFBD }
+
+/* the escalator */
+.iso .esc, .iso .esclab{ opacity:0 }
+.iso.esc .esc, .iso.esc .esclab{ opacity:1 }
+.iso .esc .est{ fill:#CFC8BB; stroke:#1C1A16; stroke-width:1.3; stroke-linejoin:round }
+.iso .esc .esb{ fill:#EEF3F4; fill-opacity:.75; stroke:#8AAFBD; stroke-width:1 }
+.iso .esc .esl{ stroke:#6E6A62; stroke-width:1.2 }
+.iso .esc .esh{ stroke:#1C1A16; stroke-width:3; stroke-linecap:round }
+.iso .esc .esp{ fill:#C9C3B7; stroke:#1C1A16; stroke-width:1 }
+.iso .esc .ess{ stroke:#C96F4A; stroke-width:4; stroke-linecap:round }
+
+/* fading: d0 foundation, d1..d4 floors, droof roof and frame */
+.iso.d0 .lv0, .iso.d1 .lv1, .iso.d2 .lv2, .iso.d3 .lv3, .iso.d4 .lv4{ opacity:.2 }
+.iso.droof .roof, .iso.droof .frames, .iso.droof .frame{ opacity:.25 }
+
+/* labels */
+.iso .lead{ stroke:#9A968E; stroke-width:1 }
+.iso .ln1{ font-family:'Fraunces',Georgia,serif; font-size:22px; fill:#1C1A16 }
+.iso .ln2{ font-family:'IBM Plex Sans',system-ui,sans-serif; font-size:17px; fill:#5A5750 }
+.iso .tl, .iso .gl{ font-family:'IBM Plex Mono',monospace; font-size:16px; font-weight:600; letter-spacing:.5px }
+.iso .tl{ fill:#0F5B4E }
+.iso .gl{ fill:#2E5A69; letter-spacing:1.5px }
+.iso.hl3 .flab.l3 .ln1, .iso.hl4 .flab.l4 .ln1{ fill:#0F5B4E }
+.iso .today-lab, .iso .inf-lab, .iso .glab-g{ opacity:0 }
+.iso.today .today-lab, .iso.inf .inf-lab, .iso.glab .glab-g{ opacity:1 }
+.iso .esclab .tl{ fill:#9A4F33 }
+.iso .esclab .lead{ stroke:#A4573A }
+.iso .lde{ display:none }
+html[lang|="de"] .iso .lde{ display:inline }
+html[lang|="de"] .iso .len{ display:none }
