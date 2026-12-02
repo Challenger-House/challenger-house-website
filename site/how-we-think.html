@@ -28,6 +28,8 @@ a{ color:var(--ha) }
 .mini-nav{ display:flex; flex-wrap:wrap; gap:2px 14px; margin:4px 0 14px; padding-bottom:12px; border-bottom:1px solid var(--hl); }
 .mini-nav a{ font-family:var(--mono); font-size:9.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--hb); text-decoration:none; min-height:30px; display:inline-flex; align-items:center; }
 .mini-nav a[aria-current="page"], .mini-nav a:hover{ color:var(--ha); }
+.mini-nav a.mini-cta{ background:#4A453D; color:#F2F0EA; padding:0 12px; font-weight:600; }
+.mini-nav a.mini-cta:hover{ background:#0F5B4E; color:#F2F0EA; }
 .doc-title{ font-family:var(--head); font-size:21px; font-weight:600; line-height:1.2; margin:4px 0 2px; }
 .doc-status{ font-family:var(--mono); font-size:9.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--ha); display:block; margin-bottom:14px; }
 .toc-part{ font-family:var(--mono); font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--hi); margin:14px 0 4px; padding-top:12px; border-top:1px solid var(--hl); cursor:pointer; font-weight:600; }
@@ -179,6 +181,7 @@ main.book tr td:first-child, main.book tr th:first-child{ padding-left:0; }
       <a href="what-we-do.html">What we do</a>
       <a href="who-we-are.html">Who we are</a>
       <a href="how-we-think.html" aria-current="page">How we think</a>
+      <a class="mini-cta" href="https://calendly.com/marcusdruen/challenger-house-intro-call">Book the hour</a>
     </nav>
     <div class="doc-title">Organisational Architecture</div>
     <span class="doc-status">The Source Code · Working draft · Aug 2026</span>
