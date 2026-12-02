@@ -1092,7 +1092,7 @@ h2, h3, summary, .sheet h3, .offer h3, .door h3, .face h3{ font-family:var(--hea
    headline uses the same typeface's "text" optical size instead of switching
    families: same brand voice everywhere, tuned for reading, not shouting. */
 .hero-title{
-  font-family:var(--serif); font-weight:600; letter-spacing:0;
+  font-family:var(--head); font-weight:600; letter-spacing:0;
   font-size:clamp(28px,3.4vw,42px); line-height:1.28; margin:0;
   font-optical-sizing:none; font-variation-settings:"opsz" 20;
 }
@@ -1752,4 +1752,40 @@ p.lead{ font-size:19.5px; line-height:1.65 }
 @media (max-width:820px){
   .calc-twocol{ grid-template-columns:1fr }
   .calc-twocol .calc-col + .calc-col{ border-left:none; padding-left:0; margin-top:22px; padding-top:18px; border-top:1px solid var(--line-soft) }
+}
+
+
+/* ============================================================
+   v5 · 2 December 2026 · landing v2 handover
+   .hero-title now uses Fraunces (var(--head)), above: Bodoni Moda is
+   for the wordmark only. Fraunces keeps its own optical sizing.
+   Every page gets a sticky "Book the hour" button in the header.
+   ============================================================ */
+.hero-title{ font-optical-sizing:auto; font-variation-settings:normal }
+.site-nav .nav-cta{
+  margin-left:auto; min-height:40px; padding:0 18px;
+  font-weight:600; letter-spacing:.16em; white-space:nowrap;
+  background:var(--btn); border:1px solid var(--btn); color:var(--paper);
+}
+.site-nav .nav-cta:hover{ background:var(--accent-deep); border-color:var(--accent-deep); color:var(--paper) }
+/* The nav sat inside the header's .wrap, so its own position:sticky had no
+   room to stick. The whole header sticks instead, pulled up by the height of
+   the logo row (measured in js/site.js), so only the nav row stays on screen. */
+.site-head{ position:sticky; top:var(--head-stick, -114px); z-index:50 }
+html{ scroll-padding-top:84px }
+@media (max-width:820px){ html{ scroll-padding-top:64px } }
+.site-nav{ position:relative; top:auto; box-shadow:0 0 0 100vmax var(--paper); clip-path:inset(0 -100vmax) }
+@media (max-width:820px){
+  /* one slim row that stays on screen: the links can scroll sideways
+     under the button, which stays pinned at the right */
+  .site-nav{
+    position:relative; flex-wrap:nowrap; gap:0 10px; padding:6px 0;
+    overflow-x:auto; scrollbar-width:none;
+  }
+  .site-nav::-webkit-scrollbar{ display:none }
+  .site-nav a{ font-size:10px; letter-spacing:.03em; white-space:nowrap; min-height:40px; flex:none }
+  .site-nav .nav-cta{
+    position:sticky; right:0; width:auto; margin:0 0 0 auto; padding:0 10px;
+    letter-spacing:.04em; justify-content:center; box-shadow:-6px 0 0 var(--paper);
+  }
 }
